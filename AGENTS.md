@@ -52,6 +52,22 @@ docs/              백로그, 배포, 설계 문서 (색인: docs/README.md)
 - `npm run typecheck`가 `.next/types` 안에서 오류를 내면 `.next`를 지우고 다시 실행한다.
 - 코드 주석과 문서는 한국어로 쓴다. 커밋 메시지는 `docs: ...`, `ci: ...` 같은 접두사를 쓴다.
 
+## 가드레일
+
+위 규칙 중 기계가 막는 것:
+
+| 장치 | 막는 것 | 위치 |
+|---|---|---|
+| ESLint 경계 규칙 | `lib/` 밖의 `pg` import, `components/`의 `@/lib/db` import | `eslint.config.mjs` |
+| 편집 후 훅 | 방금 고친 파일의 lint 위반 (Claude Code) | `.claude/hooks/lint-edited.mjs` |
+| 종료 전 훅 | 코드 변경이 있는데 `npm run verify`가 실패한 채 끝내는 것 (Claude Code) | `.claude/hooks/verify-on-stop.mjs` |
+| 권한 | `git push`, PR 생성·병합, 이슈 닫기·삭제, `.env` 읽기·쓰기 (Claude Code) | `.claude/settings.json` |
+| 커밋 전 검사 | lint·typecheck 실패 상태의 코드 커밋 | `.githooks/pre-commit` |
+
+커밋 전 검사는 저장소를 받은 뒤 한 번 `git config core.hooksPath .githooks`로 켠다.
+
+새 규칙이 확정되면 문서에만 적지 말고 lint 규칙이나 테스트로 추가한다. 오류 메시지에는 고치는 방법을 적는다.
+
 ## 아직 정해지지 않은 것
 
 인증 방식, 모임 인원·책 수, 화면 경로와 탭 구성, 캐릭터 수, 배송 연동 등은 미확정이다.

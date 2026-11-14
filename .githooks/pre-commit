@@ -1,0 +1,11 @@
+#!/bin/sh
+# 커밋 전 검사. 켜는 법: git config core.hooksPath .githooks
+set -e
+
+# 코드가 포함되지 않은 커밋(문서만 등)은 건너뛴다
+if ! git diff --cached --name-only --diff-filter=ACMR | grep -Eq '\.(ts|tsx|mts|mjs|css)$|^package(-lock)?\.json$|^tsconfig\.json$'; then
+  exit 0
+fi
+
+npm run lint
+npm run typecheck

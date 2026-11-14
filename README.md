@@ -39,18 +39,24 @@ DB 설정이 없거나 연결에 실패하면 HTTP 503을 반환합니다. 화�
 ## 빌드 및 검증
 
 ```bash
-npm run lint       # ESLint (eslint-config-next)
-npm run typecheck  # 라우트 타입 생성(next typegen) 후 tsc --noEmit
-npm run build
-npm start
-# 별도 터미널에서 실행
-curl --fail --location http://localhost:3000
-curl --fail http://localhost:3000/tabs/rooms
-curl --fail http://localhost:3000/api/health
+npm run verify       # lint → typecheck → 단위 테스트(Vitest) → build
+npm run verify:full  # verify + E2E 테스트(Playwright). 로컬 DB 필요
 ```
 
-현재 자동화된 기능 테스트는 없습니다. 위 명령으로 정적 검사, 타입 검사, 빌드 및 실제 DB 연결을 확인합니다.
-GitHub Actions(CI)도 같은 순서로 검사합니다.
+개별 실행:
+
+```bash
+npm run lint       # ESLint (eslint-config-next)
+npm run typecheck  # 라우트 타입 생성(next typegen) 후 tsc --noEmit
+npm run test       # Vitest. 테스트 파일은 대상 파일 옆에 *.test.ts(x)로 둡니다
+npm run build
+npm run test:e2e   # Playwright. e2e/*.spec.ts, 운영 빌드(npm start)를 대상으로 실행
+```
+
+E2E 테스트는 처음 한 번 `npx playwright install chromium`이 필요하고, 상태 확인 API 검사 때문에 로컬 DB(`docker compose up -d --wait`)와 `.env`가 있어야 합니다.
+GitHub Actions(CI)는 아직 lint, typecheck, build와 curl 호출만 검사합니다.
+
+AI 코딩 에이전트용 지침은 [AGENTS.md](AGENTS.md)에 있습니다.
 
 라우트를 삭제·이동한 뒤 `npm run typecheck`가 `.next/types` 안의 파일에서 오류를 내면 `.next` 폴더를 지우고 다시 실행하세요.
 

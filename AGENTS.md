@@ -19,10 +19,17 @@ cp .env.example .env
 docker compose up -d --wait   # 로컬 DB
 npm run dev
 
-npm run lint
-npm run typecheck             # next typegen 후 tsc --noEmit
-npm run build                 # --webpack 고정
+npm run verify                # lint → typecheck → test → build
+npm run verify:full           # verify + E2E (로컬 DB와 .env 필요)
 ```
+
+개별 명령은 `npm run lint|typecheck|test|build|test:e2e`다. `build`는 `--webpack` 고정이다.
+
+## 완료 기준
+
+- 작업을 끝냈다고 말하기 전에 `npm run verify`가 통과해야 한다. 화면이나 API 동작을 바꿨으면 `npm run verify:full`까지 통과시킨다.
+- 동작을 바꾸면 테스트를 함께 추가하거나 고친다. 단위 테스트는 대상 파일 옆 `*.test.ts(x)`(Vitest), 사용자 흐름은 `e2e/*.spec.ts`(Playwright)에 둔다.
+- 검증이 실패하면 실패한 채로 보고한다. 테스트를 지우거나 건너뛰게 만들어 통과시키지 않는다.
 
 ## 디렉터리 지도
 

@@ -80,7 +80,29 @@ docs/              백로그, 배포, 설계 문서 (색인: docs/README.md)
 - `docs/BACKLOG.md`는 79KB다. 통째로 읽지 말고 `BK-xx`로 검색해 필요한 부분만 읽는다.
 - `docs/backlog/issues.json`에 작업별 제목·선행 작업(`dependsOn`)·GitHub 이슈 번호(`githubNumber`)가 있다.
 - 진행 상태의 원본은 GitHub 이슈 `zeonzeon-e/ShareReading` #2~#31이다.
-- `gh`는 기본 대상을 upstream(`vagus3/ShareReading`)으로 잡는다. 항상 `-R zeonzeon-e/ShareReading`을 붙인다.
+- `gh`는 기본 대상을 upstream(`vagus3/ShareReading`)으로 잡는다. 직접 쓸 때는 항상 `-R zeonzeon-e/ShareReading`을 붙인다.
+
+### 이슈 갱신
+
+작업하면서 이슈를 곧바로 갱신한다. `npm run bk`가 올바른 저장소와 이슈 번호를 찾아 준다.
+
+```bash
+npm run bk -- list                       # 전체 작업과 상태
+npm run bk -- show BK-12                 # 본문, 선행 작업 상태, 체크박스 번호
+npm run bk -- start BK-12                # in-progress 라벨 + 시작 댓글
+npm run bk -- check BK-12 3              # 체크박스 3번 완료 (uncheck로 되돌림)
+npm run bk -- note BK-12 "결정: ..."      # 진행·결정 댓글
+npm run bk -- done BK-12 "검증 요약"       # local-done 라벨 + 완료 댓글 (이슈는 닫지 않음)
+```
+
+`--dry-run`을 붙이면 GitHub에 쓰지 않고 할 일만 출력한다.
+체크박스는 항목을 끝내고 커밋한 직후에 체크한다. 몰아서 하지 않는다.
+
+### 작업 흐름
+
+BK 작업 하나를 구현할 때는 `/implement-bk BK-xx`(`.claude/skills/implement-bk/SKILL.md`)를 따른다:
+작업 읽기 → 선행 작업·미확정 사항 확인 → 로컬 브랜치 → 테스트 먼저, 구현, 커밋, 체크 → `npm run verify:full` → `bk-reviewer` 검토 → `done`.
+Claude Code가 아닌 도구도 같은 순서를 따른다.
 
 ## Git
 

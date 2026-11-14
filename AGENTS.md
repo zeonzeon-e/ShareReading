@@ -112,3 +112,13 @@ Claude Code가 아닌 도구도 같은 순서를 따른다.
 - **push와 PR 생성을 하지 않는다. 로컬 브랜치에 로컬 커밋만 한다.** 원격에 올리는 것은 사람이 결정한다.
 - `main`에서 직접 작업하지 않는다.
 - 이슈를 닫지 않는다. 닫는 것은 main에 병합된 뒤 사람이 한다.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

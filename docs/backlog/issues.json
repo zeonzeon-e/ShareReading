@@ -1,7 +1,7 @@
 {
   "repository": "zeonzeon-e/ShareReading",
   "reviewedAt": "2026-11-13",
-  "publicationStatus": "blocked_issues_disabled",
+  "publicationStatus": "published",
   "source": "https://www.figma.com/design/1d7HcgcplWxg2JdcXoHv1N?node-id=10-4",
   "tracker": {
     "id": "TRACKER",
@@ -9,7 +9,9 @@
     "body": "<!-- sharereading-backlog:TRACKER -->\n## 목표\n\nFigma 책소풍 목업 21개 화면·팝업 구현을 9개 사용자 기능 묶음과 29개 결정/구현 작업으로 추적한다. 기능 담당자는 조정과 최종 통합 책임자이며 기능 코드의 단독 소유자가 아니다.\n\n원본: [Pixel · Screens](https://www.figma.com/design/1d7HcgcplWxg2JdcXoHv1N?node-id=10-4), [Flow & Spec](https://www.figma.com/design/1d7HcgcplWxg2JdcXoHv1N?node-id=41-2).\n\n## 기능별 작업\n\n### F00 공통 기반과 결정\n\n**완료 결과:** 여러 사용자 기능이 함께 쓰는 정책, 디자인, 경로, 데이터, 인증 기반이 준비된다.\n\n**작업:** BK-01, BK-02, BK-03, BK-04, BK-05, BK-27\n\n**병렬화와 통합:** 경로와 인증 경계는 조기에 문서로 합의한다. 데이터 모델 변경은 BK-05 등 소비자와 먼저 맞추고 작은 PR로 합친다.\n\n### F01 가입과 내 프로필\n\n**완료 결과:** 사용자가 가입하고 프로필·주소·설정을 관리한다.\n\n**작업:** BK-06, BK-07, BK-08, BK-26\n\n**병렬화와 통합:** 가입 요청·프로필 형식·주소 검색 결과·오류 형식을 먼저 합의한다. 화면은 고정 fixture로 먼저 만들고 API 연결 PR에서 데이터 왕복을 완성해도 된다.\n\n### F02 모임 만들기와 참여\n\n**완료 결과:** 사용자가 모임을 만들고 초대 코드로 참여해 모임 목록을 본다.\n\n**작업:** BK-09, BK-10, BK-11\n\n**병렬화와 통합:** 모임·멤버 응답과 초대 코드 규칙, 정원/중복 참여 오류를 정하고 프론트와 서버가 이를 공유한다.\n\n### F03 책 순환과 배송 확인\n\n**완료 결과:** 도서 등록부터 발송·수령·순환 완료·원소유자 반환까지 이어진다.\n\n**작업:** BK-12, BK-13, BK-14, BK-15\n\n**병렬화와 통합:** BK-13의 상태 전이와 API 계약을 먼저 확정한다. 그동안 BK-14/BK-15 화면은 fixture를 사용해 병렬 구현할 수 있다. 상태 엔진과 화면 통합은 한 feature lead가 함께 확인하고, 규칙이 얽혀 있으면 페어로 구현한다.\n\n### F04 홈과 알림\n\n**완료 결과:** 홈에서 현재 진행을 보고, 발송·도착·순환 이벤트를 알림으로 확인하고 설정한다.\n\n**작업:** BK-16, BK-17, BK-18, BK-19\n\n**병렬화와 통합:** 이벤트 이름, 수신자, 저장 형식과 중복 방지 키를 BK-17에서 먼저 합의한다. 목록·설정 UI는 fixture 기반으로 앞서 만들 수 있다.\n\n### F05 서재와 독서 기록\n\n**완료 결과:** 사용자가 현재 책과 완료한 책을 찾아 읽은 기록과 후기를 남긴다.\n\n**작업:** BK-20, BK-21, BK-22\n\n**병렬화와 통합:** 실물 책 ID와 독서 회차 ID를 구분하고 연도/재독 집계 규칙을 공유해 화면과 API가 같은 기록을 가리키게 한다.\n\n### F06 순환 후 만남 정하기\n\n**완료 결과:** 모임이 장소를 제안·투표하고 일정을 확정해 공유한다.\n\n**작업:** BK-23, BK-24, BK-25\n\n**병렬화와 통합:** 주소 노출 범위, 투표 변경/마감, 참석 확인 여부, 시간대와 확정 권한을 먼저 결정한다. 외부 지도/API 연동이 불가능해도 후보 수동 입력으로 독립 개발을 진행한다.\n\n### F07 전체 흐름 통합 검증\n\n**완료 결과:** 가입부터 책 반환과 만남까지 한 사용 흐름이 끊김 없이 동작한다.\n\n**작업:** BK-28\n\n**병렬화와 통합:** 이 기능의 선행 화면이 통합된 시점에 수행한다. 각 하위 이슈의 구현 중 확인과 BK-28의 전체 여정 완료를 구분한다.\n\n### F08 발제 책갈피 범위 결정\n\n**완료 결과:** 기존 README 요구를 MVP에 포함할지와 포함할 경우 필요한 구현 화면이 정해진다.\n\n**작업:** BK-29\n\n**병렬화와 통합:** 결정만 필요한 이슈다. 포함하기로 하면 화면·데이터·권한을 담은 구현 작업을 별도 이슈로 만든다.\n\n## 협업 및 병합 약속\n\n- 기능마다 lead 한 명을 정해 인터페이스 합의, 조기 공유, 최종 흐름 통합을 맡긴다. 이 사람이 구현을 독점하거나 다른 사람을 기다리게 하지 않는다.\n- 시작 때 API 요청/응답/오류, 데이터·상태 전이, 권한, 영향 파일과 완료 흐름을 합의한다.\n- 독립적으로 동작하는 작은 변경은 각자 브랜치에서 main 대상 PR로 자주 합친다. 프론트엔드는 fixture로 먼저 만들 수 있다.\n- main에 안전하게 들어갈 수 없는 조각들이면 임시 feature 브랜치를 만들고 자식 PR을 그곳에 합친다. 전체 흐름이 끝나면 lead가 feature 브랜치에서 main으로 통합 PR을 만든다.\n- 동일 파일/규칙이 얽히면 소유권 다툼이나 재촉 대신 페어 작업으로 함께 해결한다. 다른 사람 브랜치를 force push하지 않는다.\n- BK 선행 관계는 산출물 의존성을 뜻한다. 사용자 기능은 필요한 조각을 합쳐 end-to-end acceptance를 통과했을 때 완료다.\n\n## 범위 결정\n\n인증 공급자/이메일 로그인, 모임 인원/책 수/반환 완료, 진행 중 순서·책·탈퇴, 배송 추적 범위, 주소 공개/위치 추천, 탭 경로 차이를 BK-01/BK-03에서 확정한다. README의 발제 책갈피는 목업에 없어 BK-29에서 따로 결정한다. 목업 예시의 5권/5명/이동 시간/날짜를 제품 상수로 구현하지 않는다.\n",
     "labels": [
       "enhancement"
-    ]
+    ],
+    "githubNumber": 31,
+    "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/31"
   },
   "issues": [
     {
@@ -50,8 +52,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 2,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/2",
       "featureId": "F00",
       "featureName": "공통 기반과 결정"
     },
@@ -91,8 +93,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 3,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/3",
       "featureId": "F00",
       "featureName": "공통 기반과 결정"
     },
@@ -146,8 +148,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 4,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/4",
       "featureId": "F00",
       "featureName": "공통 기반과 결정"
     },
@@ -183,8 +185,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 5,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/5",
       "featureId": "F00",
       "featureName": "공통 기반과 결정"
     },
@@ -219,8 +221,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 6,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/6",
       "featureId": "F00",
       "featureName": "공통 기반과 결정"
     },
@@ -259,8 +261,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 7,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/7",
       "featureId": "F01",
       "featureName": "가입과 내 프로필"
     },
@@ -294,8 +296,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 8,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/8",
       "featureId": "F01",
       "featureName": "가입과 내 프로필"
     },
@@ -332,8 +334,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 9,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/9",
       "featureId": "F01",
       "featureName": "가입과 내 프로필"
     },
@@ -372,8 +374,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 10,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/10",
       "featureId": "F02",
       "featureName": "모임 만들기와 참여"
     },
@@ -410,8 +412,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 11,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/11",
       "featureId": "F02",
       "featureName": "모임 만들기와 참여"
     },
@@ -446,8 +448,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 12,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/12",
       "featureId": "F02",
       "featureName": "모임 만들기와 참여"
     },
@@ -488,8 +490,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 13,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/13",
       "featureId": "F03",
       "featureName": "책 순환과 배송 확인"
     },
@@ -528,8 +530,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 14,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/14",
       "featureId": "F03",
       "featureName": "책 순환과 배송 확인"
     },
@@ -567,8 +569,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 15,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/15",
       "featureId": "F03",
       "featureName": "책 순환과 배송 확인"
     },
@@ -605,8 +607,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 16,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/16",
       "featureId": "F03",
       "featureName": "책 순환과 배송 확인"
     },
@@ -643,8 +645,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 17,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/17",
       "featureId": "F04",
       "featureName": "홈과 알림"
     },
@@ -682,8 +684,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 18,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/18",
       "featureId": "F04",
       "featureName": "홈과 알림"
     },
@@ -717,8 +719,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 19,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/19",
       "featureId": "F04",
       "featureName": "홈과 알림"
     },
@@ -760,8 +762,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 20,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/20",
       "featureId": "F04",
       "featureName": "홈과 알림"
     },
@@ -797,8 +799,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 21,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/21",
       "featureId": "F05",
       "featureName": "서재와 독서 기록"
     },
@@ -832,8 +834,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 22,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/22",
       "featureId": "F05",
       "featureName": "서재와 독서 기록"
     },
@@ -873,8 +875,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 23,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/23",
       "featureId": "F05",
       "featureName": "서재와 독서 기록"
     },
@@ -912,8 +914,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 24,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/24",
       "featureId": "F06",
       "featureName": "순환 후 만남 정하기"
     },
@@ -951,8 +953,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 25,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/25",
       "featureId": "F06",
       "featureName": "순환 후 만남 정하기"
     },
@@ -989,8 +991,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 26,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/26",
       "featureId": "F06",
       "featureName": "순환 후 만남 정하기"
     },
@@ -1027,8 +1029,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 27,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/27",
       "featureId": "F01",
       "featureName": "가입과 내 프로필"
     },
@@ -1064,8 +1066,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 28,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/28",
       "featureId": "F00",
       "featureName": "공통 기반과 결정"
     },
@@ -1127,8 +1129,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 29,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/29",
       "featureId": "F07",
       "featureName": "전체 흐름 통합 검증"
     },
@@ -1158,8 +1160,8 @@
       "labels": [
         "enhancement"
       ],
-      "githubNumber": null,
-      "githubUrl": null,
+      "githubNumber": 30,
+      "githubUrl": "https://github.com/zeonzeon-e/ShareReading/issues/30",
       "featureId": "F08",
       "featureName": "발제 책갈피 범위 결정"
     }

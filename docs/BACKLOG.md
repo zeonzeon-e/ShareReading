@@ -4,11 +4,13 @@
 
 ## 등록 상태
 
-**GitHub 미등록 — Issues 기능 비활성화, 현재 연결 계정은 push/triage 권한만 보유하고 admin/maintain 권한이 없음.**
+**GitHub 등록 완료 (2026-11-14 확인) — 작업 29개는 [#2](https://github.com/zeonzeon-e/ShareReading/issues/2)~[#30](https://github.com/zeonzeon-e/ShareReading/issues/30), 전체 추적 이슈는 [#31](https://github.com/zeonzeon-e/ShareReading/issues/31).**
 
-GitHub 연결 도구로 전체 추적 이슈 생성을 시도했으나 `403 Resource not accessible by integration`이 반환되었다. 실제 생성된 이슈는 없다. 소유자가 저장소 Settings → General → Features → Issues를 활성화한 뒤 등록을 재시도해야 하며, 연결 도구의 생성 권한이 계속 부족하면 GitHub CLI의 쓰기 권한을 이용한다. 등록 전 기존 이슈를 다시 조회해 중복 여부를 확인한다.
+`BK-xx`는 이 문서의 관리 ID이며 GitHub 이슈 번호가 아니다. 현재 `BK-n`은 이슈 `#(n+1)`에 대응하지만 번호를 계산하지 말고 [issues.json](backlog/issues.json)의 `githubNumber`를 사용한다. 각 이슈 본문에는 `<!-- sharereading-backlog:BK-xx -->` 표시가 있어 이 표시로 대응을 다시 확인할 수 있다.
 
-아래 29개 작업과 전체 추적 이슈 1개를 등록할 준비가 되어 있다. `BK-xx`는 이 문서의 관리 ID이며 GitHub 이슈 번호가 아니다. 등록용 제목/본문은 [issues.json](backlog/issues.json)에 있다. 기존 이슈를 만든 적이 없다고 단정하지 않는다. 코드 `app/globals.css`에 디자인 이슈 `#28` 참조가 있으나 현재 저장소에서 직접 조회하면 404이고, Issues가 비활성화되어 있어 과거 존재 여부는 확인할 수 없다.
+진행 상태의 원본은 GitHub 이슈다. 작업 중 상태 갱신은 `npm run bk`로 한다 ([AGENTS.md](../AGENTS.md) 참고). 이 문서의 상세 본문은 등록 시점의 내용이며 이슈 본문의 체크 상태를 반영하지 않는다.
+
+코드 `app/globals.css`의 디자인 이슈 `#28` 참조는 백로그 등록 이전의 것으로, 현재 `#28`(BK-27)과 무관하다.
 
 ## 근거와 현황
 

@@ -1,0 +1,66 @@
+# ShareReading 에이전트 지침
+
+지인 2~4명이 실물 책을 정해진 순서로 돌려 읽는 교환독서 PWA(책소풍)다.
+현재는 화면 골격과 DB 상태 확인 API만 있고, 실제 기능은 백로그(BK-01~29)로 구현할 예정이다.
+
+이 파일은 목차다. 자세한 내용은 가리키는 문서를 필요할 때 읽는다.
+
+## 기술 스택
+
+- Next.js 16 App Router, React 19, TypeScript(strict), Node.js 22 이상
+- PostgreSQL 17 (`pg`), 로컬은 Docker Compose
+- 배포는 Vercel + Supabase 예정 ([docs/DEPLOY.md](docs/DEPLOY.md))
+
+## 명령
+
+```bash
+npm ci
+cp .env.example .env
+docker compose up -d --wait   # 로컬 DB
+npm run dev
+
+npm run lint
+npm run typecheck             # next typegen 후 tsc --noEmit
+npm run build                 # --webpack 고정
+```
+
+## 디렉터리 지도
+
+```text
+app/tabs/          하단 탭이 있는 화면 (홈, rooms, notifications, me)
+app/login|onboarding|invite/   하단 탭 없는 단독 화면 (StandaloneLayout)
+app/api/health/    DB 상태 확인 API
+components/        공통 UI
+lib/db.ts          PostgreSQL 연결 풀 (getPool)
+docs/              백로그, 배포, 설계 문서 (색인: docs/README.md)
+```
+
+`@/`는 프로젝트 루트다. 화면별 경로는 [README.md](README.md)의 "디렉터리 구조"에 있다.
+
+## 규칙
+
+- DB 접근은 `lib/db.ts`의 `getPool()`을 거친다. `pg`를 `lib/` 밖에서 직접 import하지 않는다.
+- `components/`는 DB를 직접 읽지 않는다. 데이터는 서버 라우트나 서버 컴포넌트에서 받아 넘긴다.
+- `.env`와 실제 인증정보를 읽거나 커밋하지 않는다. 예시 값은 `.env.example`에만 둔다.
+- `npm run typecheck`가 `.next/types` 안에서 오류를 내면 `.next`를 지우고 다시 실행한다.
+- 코드 주석과 문서는 한국어로 쓴다. 커밋 메시지는 `docs: ...`, `ci: ...` 같은 접두사를 쓴다.
+
+## 아직 정해지지 않은 것
+
+인증 방식, 모임 인원·책 수, 화면 경로와 탭 구성, 캐릭터 수, 배송 연동 등은 미확정이다.
+[docs/BACKLOG.md](docs/BACKLOG.md)의 "선행 결정이 필요한 차이" 표에 있는 항목은 임의로 정하지 말고,
+담당 이슈(BK-01, BK-03 등)의 결정을 따르거나 사람에게 묻는다.
+
+## 백로그와 이슈
+
+- 작업 단위는 `BK-xx`, 기능 묶음은 `F00`~`F06`이다.
+- `docs/BACKLOG.md`는 79KB다. 통째로 읽지 말고 `BK-xx`로 검색해 필요한 부분만 읽는다.
+- `docs/backlog/issues.json`에 작업별 제목·선행 작업(`dependsOn`)·GitHub 이슈 번호(`githubNumber`)가 있다.
+- 진행 상태의 원본은 GitHub 이슈 `zeonzeon-e/ShareReading` #2~#31이다.
+- `gh`는 기본 대상을 upstream(`vagus3/ShareReading`)으로 잡는다. 항상 `-R zeonzeon-e/ShareReading`을 붙인다.
+
+## Git
+
+- **push와 PR 생성을 하지 않는다. 로컬 브랜치에 로컬 커밋만 한다.** 원격에 올리는 것은 사람이 결정한다.
+- `main`에서 직접 작업하지 않는다.
+- 이슈를 닫지 않는다. 닫는 것은 main에 병합된 뒤 사람이 한다.

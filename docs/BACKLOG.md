@@ -34,6 +34,8 @@
 
 ## 선행 결정이 필요한 차이
 
+**2026-11-14 갱신:** BK-01의 결정은 [decisions/MVP-POLICY.md](decisions/MVP-POLICY.md)에 있다. 기준 목업이 "Pixel · Screens v2 (개선안)"으로 바뀌었고, 아래 표는 등록 시점(v1 기준)의 차이다. 결정과 남은 미결정은 그 문서를 따른다.
+
 | 항목 | 확인한 차이 | 처리 |
 |---|---|---|
 | 인증 | README Supabase Auth 계획 vs Figma Auth.js 제안, 이메일/비밀번호 UI vs 소셜 로그인 명세 | BK-01/BK-05 |

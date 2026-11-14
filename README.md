@@ -1,11 +1,12 @@
 # ShareReading
 
-지인 2~4명이 각자의 실물 책을 정해진 순서로 돌려 읽고, 책마다 발제 책갈피를 남기고,
+지인 2~5명이 각자의 실물 책을 정해진 순서로 돌려 읽고, 책마다 한줄평을 남기고,
 마지막에 원소유자에게 돌려받기까지를 관리하는 교환독서 PWA입니다.
 
 Next.js(App Router) · TypeScript · React 기반으로 개발하며, 이후 Supabase(Auth, PostgreSQL, Storage)를 연동할 예정입니다.
+인원·인증·배송 등 MVP 정책은 [docs/decisions/MVP-POLICY.md](docs/decisions/MVP-POLICY.md)에 있습니다.
 현재는 하단 탭이 있는 모바일 화면 골격과 각 화면의 자리 표시(placeholder), 실제 DB 쿼리를 수행하는 상태 확인 API만 구현되어 있습니다.
-회원가입, 모임방, 책갈피 등 실제 기능과 데이터 스키마는 아직 없습니다.
+회원가입, 모임방, 한줄평 등 실제 기능과 데이터 스키마는 아직 없습니다.
 
 ## 요구 사항
 

@@ -61,7 +61,7 @@ docs/              백로그, 배포, 설계 문서 (색인: docs/README.md)
 | ESLint 경계 규칙 | `lib/` 밖의 `pg` import, `components/`의 `@/lib/db` import | `eslint.config.mjs` |
 | 편집 후 훅 | 방금 고친 파일의 lint 위반 (Claude Code) | `.claude/hooks/lint-edited.mjs` |
 | 종료 전 훅 | 코드 변경이 있는데 `npm run verify`가 실패한 채 끝내는 것 (Claude Code) | `.claude/hooks/verify-on-stop.mjs` |
-| 권한 | `git push`, PR 생성·병합, 이슈 닫기·삭제, `.env` 읽기·쓰기 (Claude Code) | `.claude/settings.json` |
+| 권한 | 강제 push, 이슈 삭제, `.env` 읽기·쓰기를 막고, push·PR 생성·병합·이슈 닫기는 실행 전에 사람에게 묻는다 (Claude Code) | `.claude/settings.json` |
 | 커밋 전 검사 | lint·typecheck 실패 상태의 코드 커밋 | `.githooks/pre-commit` |
 
 커밋 전 검사는 저장소를 받은 뒤 한 번 `git config core.hooksPath .githooks`로 켠다.
@@ -109,9 +109,10 @@ Claude Code가 아닌 도구도 같은 순서를 따른다.
 
 ## Git
 
-- **push와 PR 생성을 하지 않는다. 로컬 브랜치에 로컬 커밋만 한다.** 원격에 올리는 것은 사람이 결정한다.
-- `main`에서 직접 작업하지 않는다.
-- 이슈를 닫지 않는다. 닫는 것은 main에 병합된 뒤 사람이 한다.
+- **기본은 로컬 브랜치에 로컬 커밋만 한다.** push, PR 생성·병합, main 반영은 사람이 요청할 때만 하고, 실행 전에 확인받는다.
+- 강제 push(`--force`, `-f`)는 하지 않는다.
+- `main`에서 직접 작업하지 않는다. main 반영 전에 `npm run verify`를 통과시킨다.
+- 이슈는 main에 반영된 뒤, 사람이 요청할 때만 닫는다. 닫을 때 `local-done` 라벨을 뗀다.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

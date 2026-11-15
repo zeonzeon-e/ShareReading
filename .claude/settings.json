@@ -13,12 +13,16 @@
       "Bash(gh issue view *)",
       "Bash(gh issue list *)"
     ],
-    "deny": [
+    "ask": [
       "Bash(git push)",
       "Bash(git push *)",
       "Bash(gh pr create *)",
       "Bash(gh pr merge *)",
-      "Bash(gh issue close *)",
+      "Bash(gh issue close *)"
+    ],
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
       "Bash(gh issue delete *)",
       "Read(.env)",
       "Read(.env.local)",
